@@ -29,13 +29,6 @@ Não estão incluídas as pastas `public/assets/tilesets`, `public/assets/source
 
 A pasta `docs/` contém uma versão individual do jogo, com Phaser incluído e a simulação original adaptada para execução no navegador. Não precisa de npm, servidor local ou CDN. A versão original multiplayer permanece em `public/` e `server.js`.
 
-### Publicar
-1. Crie um repositório público no GitHub, por exemplo `Chained2D`.
-2. Extraia o ZIP e envie o conteúdo da pasta do projeto (incluindo `docs/`) para a branch `main`.
-3. Abra Settings > Pages. Em Build and deployment, selecione Deploy from a branch, `main` e `/docs`. Clique Save.
-4. Aguarde a publicação e abra o endereço informado pelo GitHub, por exemplo `https://SEU-USUARIO.github.io/Chained2D/`.
-5. O editor estará em `editor.html` nesse mesmo endereço.
-
 ### Jogar e editar
 - Selecione Treinamento ou uma das fases incluídas e clique Jogar.
 - A/D ou setas: movimento; W, espaço ou seta para cima: pulo; S ou seta para baixo: agachar.
