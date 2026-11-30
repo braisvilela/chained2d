@@ -1,6 +1,10 @@
 # Teste o jogo aqui:
 https://braisvilela.github.io/chained2d/
-https://raw.githubusercontent.com/braisvilela/chained2d/refs/heads/main/jogo.png
+
+<p align="center">
+  <img src="./jogo.png" width="850" alt="Chained2D Gameplay">
+</p>
+
 
 # Chained2D 0.5.3
 
