@@ -1,0 +1,26 @@
+{
+  "id": "fase-1796001148678",
+  "name": "Minha fase",
+  "width": 1600,
+  "height": 1200,
+  "tileSize": 16,
+  "platforms": [],
+  "objects": [],
+  "spawns": {
+    "one": {
+      "x": 80,
+      "y": 100
+    },
+    "two": {
+      "x": 128,
+      "y": 100
+    }
+  },
+  "background": {
+    "mode": "screen",
+    "color": "#263d59",
+    "asset": null,
+    "dataUrl": null
+  },
+  "updatedAt": "2026-11-30T01:11:15.465Z"
+}

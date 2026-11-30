@@ -1,0 +1,21 @@
+Recursos recebidos e organizados:
+tilesets/terrain-16x16.png
+tilesets/sand-mud-ice-16x6.png
+objects/saw-animated-38x38.png
+objects/saw-static-38x38.png
+objects/spiked-ball-28x28.png
+objects/spikes-16x16.png
+objects/chain-link.png
+objects/chain-ring.png
+objects/spring-animated-28x28.png
+objects/spring-idle-28x28.png
+objects/on-(32x10).png (extraído de Falling Platforms.rar)
+objects/off.png (extraído de Falling Platforms.rar)
+particles/sand.png
+particles/ice.png
+particles/mud.png
+
+
+CHARACTER UPDATE 0.3.1
+Main character sprites replaced with Hero Sprites.zip.
+All animation sheets use 128x128 frames: idle 10, walk 10, run 10, jump 6, fall 4, fall_loop 3.

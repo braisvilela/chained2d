@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Chained2D</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101827;color:#fff;font:16px system-ui}
+    #game-root{position:fixed;inset:0;display:grid;place-items:center}
+    #game-root canvas{display:block;max-width:100vw;max-height:100vh;object-fit:contain}
+    #menu{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,360px);background:#24344a;padding:28px;border-radius:12px;text-align:center;box-shadow:0 12px 40px #0006}
+    #menu[hidden]{display:none}#menu input,#menu button{padding:12px;font:inherit;border:0}#menu input{width:65%;background:#fff;color:#111}#menu button{cursor:pointer;background:#e4e8ee;color:#17243a}#msg{min-height:1.2em;font-size:13px}
+  </style>
+</head>
+<body>
+  <div id="game-root"></div>
+  <div id="menu"><h1>Chained2D</h1><p>Entre com o mesmo código que sua dupla.</p><input id="room" value="DUPLA" maxlength="12" autocomplete="off"><button id="join">Entrar</button><p id="msg"></p><p><a href="/editor.html" style="color:#9edfc7">Abrir Editor de Mapas</a></p></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/phaser/phaser.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

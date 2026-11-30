@@ -1,0 +1,132 @@
+{
+  "id": "fase-1796000877479",
+  "name": "Minha fase",
+  "width": 1600,
+  "height": 1200,
+  "tileSize": 16,
+  "platforms": [
+    {
+      "id": "e6a1yurc",
+      "x": 0,
+      "y": 656,
+      "w": 960,
+      "h": 160,
+      "type": "normal",
+      "sinkTime": 1.2,
+      "springForce": 780,
+      "speed": 1.5,
+      "distance": 60,
+      "moveAngle": 0
+    },
+    {
+      "id": "en1hiok5",
+      "x": 288,
+      "y": 528,
+      "w": 100,
+      "h": 100,
+      "type": "normal",
+      "sinkTime": 1.2,
+      "springForce": 780,
+      "speed": 1.5,
+      "distance": 60,
+      "moveAngle": 0
+    },
+    {
+      "id": "es57ahsl",
+      "x": 512,
+      "y": 528,
+      "w": 100,
+      "h": 100,
+      "type": "sticky",
+      "sinkTime": 1.2,
+      "springForce": 780,
+      "speed": 1.5,
+      "distance": 60,
+      "moveAngle": 0
+    },
+    {
+      "id": "ex6rstcm",
+      "x": 880,
+      "y": -48,
+      "w": 120,
+      "h": 700,
+      "type": "water",
+      "sinkTime": 1.2,
+      "springForce": 780,
+      "speed": 1.5,
+      "distance": 60,
+      "moveAngle": 0
+    }
+  ],
+  "objects": [
+    {
+      "id": "es3jukws",
+      "type": "spring",
+      "x": 672,
+      "y": 640,
+      "rotation": 0,
+      "scale": 1,
+      "speed": 2,
+      "distance": 100,
+      "moveAngle": 0,
+      "motion": "none",
+      "behavior": "push"
+    },
+    {
+      "id": "epl6etqz",
+      "type": "superSpring",
+      "x": 736,
+      "y": 624,
+      "rotation": 0,
+      "scale": 1,
+      "speed": 2,
+      "distance": 100,
+      "moveAngle": 0,
+      "motion": "none",
+      "behavior": "push"
+    },
+    {
+      "id": "eqen68ya",
+      "type": "spikedBall",
+      "x": 832,
+      "y": 448,
+      "rotation": 0,
+      "scale": 1,
+      "speed": 2,
+      "distance": 95,
+      "moveAngle": 0,
+      "motion": "swing",
+      "behavior": "push"
+    },
+    {
+      "id": "eyb3um2x",
+      "type": "sawAnimated",
+      "x": 768,
+      "y": 448,
+      "rotation": 0,
+      "scale": 1,
+      "speed": 2,
+      "distance": 100,
+      "moveAngle": 0,
+      "motion": "linear",
+      "behavior": "push"
+    }
+  ],
+  "spawns": {
+    "one": {
+      "x": 80,
+      "y": 100
+    },
+    "two": {
+      "x": 128,
+      "y": 100
+    }
+  },
+  "background": {
+    "mode": "screen",
+    "color": "#263d59",
+    "asset": null,
+    "dataUrl": null
+  },
+  "updatedAt": "2026-11-30T01:07:57.487Z"
+}

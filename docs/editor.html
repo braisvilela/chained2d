@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chained2D — Editor de Mapas</title>
+<style>
+:root{color-scheme:dark;--bg:#101827;--panel:#1d2a3c;--panel2:#26384e;--line:#3c5069;--txt:#edf3fa;--muted:#aab9ca;--accent:#69c6a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui;overflow:hidden}
+header{height:54px;display:flex;align-items:center;gap:9px;padding:0 14px;background:#172337;border-bottom:1px solid var(--line)}
+header strong{font-size:17px;margin-right:10px}button,select,input{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:5px;padding:7px 9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:#246e58;border-color:#3a9b78}button.active{outline:2px solid var(--accent)}
+main{height:calc(100vh - 54px);display:grid;grid-template-columns:210px 1fr 250px}
+aside{background:var(--panel);padding:12px;overflow:auto}aside.left{border-right:1px solid var(--line)}aside.right{border-left:1px solid var(--line)}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:8px 0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tools button{font-size:12px;padding:9px 4px}
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:6px}.palette button{text-align:left;font-size:12px;min-height:42px}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 4px}input,select{width:100%}input[type=checkbox]{width:auto}input[type=range]{padding:0}
+.row{display:flex;gap:6px}.row>*{flex:1;min-width:0}.muted{color:var(--muted);font-size:11px;line-height:1.4}
+#stage{position:relative;overflow:hidden;background:#0c1420;display:flex;align-items:center;justify-content:center}
+#map{background:#24384f;max-width:100%;max-height:100%;image-rendering:pixelated;box-shadow:0 8px 30px #0008;cursor:crosshair}
+#toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#172337dd;border:1px solid var(--line);padding:7px 12px;border-radius:6px;pointer-events:none}
+#objectsList{display:flex;flex-direction:column;gap:4px;margin-top:8px}.objitem{font-size:12px;text-align:left}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.hidden{display:none!important}
+@media(max-width:850px){main{grid-template-columns:150px 1fr 190px}aside{padding:7px}header{overflow:auto}}
+</style></head><body>
+<header><strong>CHAINED2D / EDITOR</strong>
+<button id="newMap">Novo</button><button id="save" class="primary">Salvar mapa</button><button id="load">Abrir</button><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><button id="test">Testar fase</button>
+<span style="flex:1"></span><span id="saveStatus" class="muted">Não salvo</span>
+</header>
+<main>
+<aside class="left">
+<h3>Ferramentas</h3><p class="muted">“Colocar objeto” serve para adicionar elementos interativos (serra móvel, bola com espinhos, trampolim e espinhos). Pisos são adicionados pela ferramenta Piso.</p><div class="tools">
+<button data-tool="select" class="active">↖ Selecionar</button><button data-tool="erase">⌫ Apagar</button>
+<button data-tool="platform">▰ Piso</button><button data-tool="object" title="Coloca objetos interativos, como serras móveis, bola com espinhos e trampolim">✹ Colocar objeto</button>
+<button data-tool="spawn1">P1 Início</button><button data-tool="spawn2">P2 Início</button>
+</div>
+<hr><h3>Tipos de piso</h3><div class="palette" id="floorPalette"></div>
+<hr><h3>Objetos</h3><div class="palette" id="objectPalette"></div>
+<hr><h3>Camadas</h3><label><input type="checkbox" id="showGrid" checked> Mostrar grade</label><label><input type="checkbox" id="snap" checked> Encaixar em 16 px</label>
+<label>Zoom</label><input id="zoom" type="range" min="0.35" max="2" step=".05" value=".85">
+<div class="muted">Atalhos: Q/E girar objeto · Delete apagar · Ctrl+S salvar · roda do mouse zoom · botão do meio arrastar mapa.</div>
+</aside>
+<section id="stage"><canvas id="map" width="960" height="640"></canvas><div id="toast">Selecione uma ferramenta e clique no mapa.</div></section>
+<aside class="right">
+<h3>Mapa</h3><label>Nome</label><input id="mapName" value="Minha fase">
+<div class="row"><div><label>Largura</label><input id="mapWidth" type="number" min="320" max="5000" step="16" value="1600"></div><div><label>Altura</label><input id="mapHeight" type="number" min="320" max="5000" step="16" value="1200"></div></div>
+<hr><h3>Fundo de cenário</h3><label>Arquivo da pasta fundos</label><select id="bgAsset"><option value="">Sem imagem (cor sólida)</option></select><button id="refreshBackgrounds" style="width:100%;margin-top:6px">Atualizar lista de fundos</button><p class="muted">Coloque arquivos PNG, JPG, GIF ou MP4 na pasta <b>public/fundos</b> e atualize a lista.</p>
+<label>Modo</label><select id="bgMode"><option value="repeat">Repetir (tile)</option><option value="fixed">Fixo / esticado</option><option value="cover">Cobrir mapa</option><option value="screen" selected>Centralizado na tela (100%, acompanha câmera)</option></select>
+<label>Cor de fundo</label><input id="bgColor" type="color" value="#263d59">
+<button id="clearBg" style="width:100%;margin-top:7px">Remover imagem de fundo</button>
+<hr><h3>Propriedades</h3><div id="emptyProps" class="muted">Selecione um piso ou objeto para editar suas propriedades.</div>
+<div id="props" class="hidden">
+<label>Tipo</label><input id="propType" disabled><p id="objectHelp" class="muted hidden">Objetos são elementos interativos colocados no cenário. Configure aqui movimento, rotação e o efeito ao tocar no jogador.</p>
+<div id="platformProps">
+<div class="row"><div><label>Largura</label><input id="propW" type="number" min="16" step="16"></div><div><label>Altura</label><input id="propH" type="number" min="8" step="8"></div></div>
+<label>Tempo até afundar (s)</label><input id="sinkTime" type="number" min=".2" max="20" step=".1" value="1.2">
+<label>Força do trampolim</label><input id="springForce" type="number" min="100" max="1600" step="25" value="780">
+<div id="platformMoveProps" class="hidden"><label>Movimento do piso — distância (px)</label><input id="platDistance" type="number" min="0" max="1000" value="60"><label>Velocidade</label><input id="platSpeed" type="number" min=".1" max="10" step=".1" value="1.5"><label>Ângulo do movimento</label><input id="platAngle" type="number" min="-360" max="360" step="5" value="0"></div>
+</div>
+<div id="objectProps" class="hidden">
+<label>Colisão</label><select id="behavior"><option value="push">Empurrar na direção do ângulo</option><option value="kill">Eliminar / reiniciar no checkpoint</option><option value="bounce">Quicar para longe</option><option value="none">Sem colisão</option></select>
+<label>Rotação (graus)</label><input id="rotation" type="number" min="-360" max="360" step="5">
+<label>Movimento</label><select id="motion"><option value="none">Parado</option><option value="linear">Deslocar na direção do ângulo</option><option value="swing">Balançar preso por corda</option></select>
+<label>Distância / comprimento da corda</label><input id="distance" type="number" min="0" max="600" step="4">
+<label>Velocidade / período</label><input id="speed" type="number" min=".1" max="10" step=".1">
+<label>Ângulo do movimento (graus)</label><input id="moveAngle" type="number" min="-360" max="360" step="5">
+<label>Escala</label><input id="scale" type="number" min=".25" max="4" step=".1">
+</div>
+<div class="row" style="margin-top:10px"><button id="rotateLeft">↶ -15°</button><button id="rotateRight">↷ +15°</button></div>
+<button id="deleteSelected" style="width:100%;margin-top:7px">Excluir selecionado</button>
+</div>
+<hr><h3>Elementos da fase</h3><div id="objectsList"></div>
+</aside>
+</main>
+<script src="pages-maps.js"></script><script src="editor.js"></script></body></html>
