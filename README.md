@@ -2,7 +2,7 @@
 https://braisvilela.github.io/chained2d/
 
 <p align="center">
-  <img src="./jogo.png" width="850" alt="Chained2D Gameplay">
+  <img src="./jogo.png" width="400" alt="Chained2D Gameplay">
 </p>
 
 
